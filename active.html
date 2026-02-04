@@ -1,4 +1,3 @@
-<!-- Save this as: active.html -->
 <!doctype html>
 <html lang="en">
   <head>
@@ -11,9 +10,7 @@
         --text: #ffffff;
         --muted: rgba(255,255,255,0.75);
         --label: rgba(255,255,255,0.7);
-        --chip: rgba(255,255,255,0.14);
         --shadow: 0 18px 45px rgba(0,0,0,0.25);
-        --ok: #eafff5;
       }
       * { box-sizing: border-box; }
       body {
@@ -56,16 +53,8 @@
         display: grid;
         place-items: center;
       }
-      .logo img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .brand-title {
-        font-weight: 800;
-        font-size: 18px;
-        line-height: 1.1;
-      }
+      .logo img { width: 100%; height: 100%; object-fit: cover; }
+      .brand-title { font-weight: 800; font-size: 18px; line-height: 1.1; }
       .status { text-align: right; }
       .status .label {
         font-size: 12px;
@@ -73,11 +62,7 @@
         letter-spacing: 1px;
         text-transform: uppercase;
       }
-      .status .value {
-        font-size: 22px;
-        font-weight: 900;
-        margin-top: 2px;
-      }
+      .status .value { font-size: 22px; font-weight: 900; margin-top: 2px; }
 
       .middle {
         display: grid;
@@ -93,18 +78,9 @@
         letter-spacing: 0.9px;
         margin-bottom: 4px;
       }
-      .field .v {
-        font-size: 18px;
-        font-weight: 800;
-        line-height: 1.15;
-      }
+      .field .v { font-size: 18px; font-weight: 800; line-height: 1.15; }
 
-      /* Membership blocks (each has its own dates) */
-      .memberships {
-        display: grid;
-        gap: 10px;
-        margin-top: 6px;
-      }
+      .memberships { display: grid; gap: 10px; margin-top: 6px; }
       .membership-card {
         background: rgba(255,255,255,0.12);
         border: 1px solid rgba(255,255,255,0.18);
@@ -118,10 +94,7 @@
         gap: 10px;
         margin-bottom: 8px;
       }
-      .membership-name {
-        font-weight: 900;
-        font-size: 14px;
-      }
+      .membership-name { font-weight: 900; font-size: 14px; }
       .badge {
         font-weight: 800;
         font-size: 12px;
@@ -130,11 +103,7 @@
         border: 1px solid rgba(255,255,255,0.25);
         background: rgba(255,255,255,0.10);
       }
-      .membership-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
+      .membership-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       .mini .k {
         font-size: 11px;
         color: var(--label);
@@ -142,10 +111,7 @@
         letter-spacing: 0.8px;
         margin-bottom: 3px;
       }
-      .mini .v {
-        font-size: 13px;
-        font-weight: 850;
-      }
+      .mini .v { font-size: 13px; font-weight: 850; }
 
       .photo-wrap { display: grid; place-items: start end; }
       .photo {
@@ -172,11 +138,7 @@
         text-transform: uppercase;
         margin-bottom: 10px;
       }
-      .qr-row {
-        display: grid;
-        grid-template-columns: 1fr;
-        place-items: center;
-      }
+      .qr-row { display: grid; place-items: center; gap: 8px; }
       #qrcode {
         width: 160px;
         height: 160px;
@@ -185,6 +147,12 @@
         background: #fff;
         border-radius: 10px;
         padding: 8px;
+      }
+      .debug {
+        font-size: 11px;
+        opacity: 0.8;
+        word-break: break-all;
+        text-align: center;
       }
 
       .watermark {
@@ -201,20 +169,17 @@
     </style>
   </head>
   <body>
-    <main class="card" aria-label="Member card">
+    <main class="card">
       <div class="watermark">FLORIAN CLUB</div>
 
       <div class="top">
         <div class="brand">
-          <div class="logo" aria-label="Florian Club logo">
-            <img src="logo.jpg" alt="Florian Club logo" />
-          </div>
+          <div class="logo"><img src="logo.jpg" alt="Florian Club logo" /></div>
           <div class="brand-title">Florian Club</div>
         </div>
-
         <div class="status">
           <div class="label">Status</div>
-          <div class="value" id="statusText">Active</div>
+          <div class="value">Active</div>
         </div>
       </div>
 
@@ -228,9 +193,7 @@
           <div class="field" style="margin-bottom: 0;">
             <div class="k">Active Memberships</div>
 
-            <!-- Each membership has its OWN dates -->
             <div class="memberships">
-              <!-- Gym -->
               <div class="membership-card">
                 <div class="membership-top">
                   <div class="membership-name">Gym</div>
@@ -248,7 +211,6 @@
                 </div>
               </div>
 
-              <!-- Badminton (example) -->
               <div class="membership-card">
                 <div class="membership-top">
                   <div class="membership-name">Badminton</div>
@@ -270,9 +232,7 @@
         </div>
 
         <div class="photo-wrap">
-          <div class="photo">
-            <img src="photo.jpg" alt="Member photo" />
-          </div>
+          <div class="photo"><img src="photo.jpg" alt="Member photo" /></div>
         </div>
       </section>
 
@@ -280,17 +240,27 @@
         <div class="qr-title">Member QR</div>
         <div class="qr-row">
           <div id="qrcode" aria-label="QR code"></div>
+          <div class="debug" id="debugUrl"></div>
         </div>
       </section>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     <script>
-      // QR points to the current page URL
-      const url = window.location.href;
+      const memberId = "RM001";
+
+      // Build a usable base URL for both local and deployed
+      const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+      const base = isHttp
+        ? window.location.origin
+        : "https://florian-theta.vercel.app"; // replace with your current Vercel domain if different
+
+      const scanUrl = `${base}/scan.html?id=${encodeURIComponent(memberId)}`;
+
+      document.getElementById("debugUrl").textContent = scanUrl;
 
       new QRCode(document.getElementById("qrcode"), {
-        text: url,
+        text: scanUrl,
         width: 160,
         height: 160,
         correctLevel: QRCode.CorrectLevel.M,

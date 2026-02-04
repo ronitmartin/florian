@@ -1,0 +1,419 @@
+<!-- Save this as: scan.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Florian Club Scan</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card-bg: #14a7a3;
+        --text: #ffffff;
+        --muted: rgba(255,255,255,0.75);
+        --label: rgba(255,255,255,0.7);
+        --shadow: 0 18px 45px rgba(0,0,0,0.25);
+
+        --ok-btn: #22c55e;
+        --ok-btn-hover: #16a34a;
+
+        --danger-soft: rgba(239, 68, 68, 0.18);
+        --border-soft: rgba(255,255,255,0.18);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background: var(--bg);
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .shell {
+        width: min(460px, 96vw);
+        display: grid;
+        gap: 12px;
+      }
+
+      .card {
+        width: 100%;
+        background: var(--card-bg);
+        color: var(--text);
+        border-radius: 18px;
+        padding: 18px 18px 16px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .watermark {
+        position: absolute;
+        inset: auto -60px 80px auto;
+        transform: rotate(-18deg);
+        font-weight: 900;
+        font-size: 56px;
+        color: rgba(255,255,255,0.08);
+        user-select: none;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+
+      .top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.2);
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .brand-title {
+        font-weight: 800;
+        font-size: 18px;
+        line-height: 1.1;
+      }
+
+      .status { text-align: right; }
+      .status .label {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .status .value {
+        font-size: 22px;
+        font-weight: 900;
+        margin-top: 2px;
+      }
+      .status .value.inactive {
+        color: #ffe3e3;
+      }
+
+      .middle {
+        display: grid;
+        grid-template-columns: 1fr 130px;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .field { margin-bottom: 12px; }
+      .field .k {
+        font-size: 12px;
+        color: var(--label);
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        margin-bottom: 4px;
+      }
+      .field .v {
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+
+      .memberships {
+        display: grid;
+        gap: 10px;
+        margin-top: 6px;
+      }
+      .membership-card {
+        background: rgba(255,255,255,0.12);
+        border: 1px solid var(--border-soft);
+        border-radius: 14px;
+        padding: 10px 10px 9px;
+      }
+      .membership-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .membership-name {
+        font-weight: 900;
+        font-size: 14px;
+      }
+      .badge {
+        font-weight: 800;
+        font-size: 12px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,0.25);
+        background: rgba(255,255,255,0.10);
+      }
+      .badge.expired {
+        background: var(--danger-soft);
+        border-color: rgba(255,255,255,0.20);
+      }
+      .membership-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .mini .k {
+        font-size: 11px;
+        color: var(--label);
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        margin-bottom: 3px;
+      }
+      .mini .v {
+        font-size: 13px;
+        font-weight: 850;
+      }
+
+      .photo-wrap { display: grid; place-items: start end; }
+      .photo {
+        width: 118px;
+        height: 118px;
+        border-radius: 999px;
+        overflow: hidden;
+        border: 4px solid rgba(255,255,255,0.35);
+        background: rgba(255,255,255,0.2);
+      }
+      .photo img { width: 100%; height: 100%; object-fit: cover; }
+
+      .cta {
+        width: 100%;
+        border: 0;
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-weight: 900;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .cta.primary {
+        background: var(--ok-btn);
+        color: #052e16;
+      }
+      .cta.primary:hover { background: var(--ok-btn-hover); }
+      .cta.disabled {
+        background: rgba(255,255,255,0.18);
+        color: rgba(255,255,255,0.8);
+        cursor: not-allowed;
+      }
+
+      .toast {
+        display: none;
+        background: #111c36;
+        border: 1px solid rgba(255,255,255,0.12);
+        color: #e5e7eb;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 13px;
+        line-height: 1.25;
+      }
+      .toast.show { display: block; }
+    </style>
+  </head>
+
+  <body>
+    <div class="shell">
+      <main class="card" aria-label="Security scan result">
+        <div class="watermark">FLORIAN CLUB</div>
+
+        <div class="top">
+          <div class="brand">
+            <div class="logo" aria-label="Florian Club logo">
+              <img src="logo.jpg" alt="Florian Club logo" />
+            </div>
+            <div class="brand-title">Florian Club</div>
+          </div>
+
+          <div class="status">
+            <div class="label">Status</div>
+            <div class="value" id="statusText">Active</div>
+          </div>
+        </div>
+
+        <section class="middle">
+          <div>
+            <div class="field">
+              <div class="k">Member’s Name</div>
+              <div class="v" id="memberName">Member</div>
+            </div>
+
+            <div class="field" style="margin-bottom: 0;">
+              <div class="k" id="membershipHeading">Active Memberships</div>
+
+              <div class="memberships" id="membershipList"></div>
+            </div>
+          </div>
+
+          <div class="photo-wrap">
+            <div class="photo">
+              <img id="memberPhoto" src="photo.jpg" alt="Member photo" />
+            </div>
+          </div>
+        </section>
+
+        <div style="margin-top: 14px;">
+          <button id="checkInBtn" class="cta primary" type="button">Confirm Entry</button>
+        </div>
+      </main>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script>
+      // Demo "database"
+      const DEMO_MEMBERS = {
+        RM001: {
+          name: "Ronit Martin",
+          overallStatus: "Active",
+          photo: "photo.jpg",
+          memberships: [
+            { name: "Gym", status: "Active", lastRenewed: "January 13", expiresOn: "February 13" },
+            { name: "Badminton", status: "Active", lastRenewed: "January 20", expiresOn: "February 20" }
+          ]
+        },
+        RM002: {
+          name: "Other Member",
+          overallStatus: "Inactive",
+          photo: "photo2.jpg",
+          memberships: [
+            { name: "Gym", status: "Expired", lastRenewed: "January 13", expiredOn: "04 February 2026" },
+            { name: "Badminton", status: "Expired", lastRenewed: "January 20", expiredOn: "04 February 2026" }
+          ]
+        }
+      };
+
+      function getIdFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get("id") || "RM001";
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function render(member) {
+        const statusText = document.getElementById("statusText");
+        const nameEl = document.getElementById("memberName");
+        const photoEl = document.getElementById("memberPhoto");
+        const list = document.getElementById("membershipList");
+        const heading = document.getElementById("membershipHeading");
+        const btn = document.getElementById("checkInBtn");
+
+        nameEl.textContent = member.name;
+        photoEl.src = member.photo;
+
+        const isActive = member.overallStatus.toLowerCase() === "active";
+        statusText.textContent = member.overallStatus;
+        statusText.classList.toggle("inactive", !isActive);
+
+        heading.textContent = isActive ? "Active Memberships" : "Memberships";
+
+        list.innerHTML = "";
+
+        member.memberships.forEach((m) => {
+          const card = el("div", "membership-card");
+
+          const top = el("div", "membership-top");
+          top.appendChild(el("div", "membership-name", m.name));
+
+          const badge = el("div", "badge", m.status);
+          if (m.status.toLowerCase() !== "active") badge.classList.add("expired");
+          top.appendChild(badge);
+
+          card.appendChild(top);
+
+          const grid = el("div", "membership-grid");
+
+          const left = el("div", "mini");
+          left.appendChild(el("div", "k", "Last Renewed"));
+          left.appendChild(el("div", "v", m.lastRenewed));
+
+          const right = el("div", "mini");
+          if (m.status.toLowerCase() === "active") {
+            right.appendChild(el("div", "k", "Expires On"));
+            right.appendChild(el("div", "v", m.expiresOn));
+          } else {
+            right.appendChild(el("div", "k", "Expired On"));
+            right.appendChild(el("div", "v", m.expiredOn));
+          }
+
+          grid.appendChild(left);
+          grid.appendChild(right);
+          card.appendChild(grid);
+
+          list.appendChild(card);
+        });
+
+        if (!isActive) {
+          btn.textContent = "Denied (Inactive)";
+          btn.className = "cta disabled";
+          btn.disabled = true;
+        } else {
+          btn.textContent = "Confirm Entry";
+          btn.className = "cta primary";
+          btn.disabled = false;
+        }
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+
+      function checkIn(memberId) {
+        const key = `checkin:${memberId}`;
+        const now = new Date();
+        const time = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        const date = now.toLocaleDateString();
+        localStorage.setItem(key, JSON.stringify({ time, date }));
+        showToast(`Checked in: ${date} at ${time}`);
+      }
+
+      const memberId = getIdFromUrl();
+      const member = DEMO_MEMBERS[memberId];
+
+      if (!member) {
+        const statusText = document.getElementById("statusText");
+        statusText.textContent = "Not Found";
+        statusText.classList.add("inactive");
+        document.getElementById("memberName").textContent = "Unknown Member";
+        document.getElementById("membershipList").innerHTML = "";
+        const btn = document.getElementById("checkInBtn");
+        btn.textContent = "Denied (Not Found)";
+        btn.className = "cta disabled";
+        btn.disabled = true;
+        showToast(`Member ID not found: ${memberId}`);
+      } else {
+        render(member);
+        document.getElementById("checkInBtn").addEventListener("click", () => {
+          if (member.overallStatus.toLowerCase() === "active") checkIn(memberId);
+        });
+      }
+    </script>
+  </body>
+</html>
